@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Cómo navegan por internet? - Accesibilidad</title>
+    <style>
+        :root { --bg-color: #121212; --text-color: #ffffff; --accent-color: #00e676; --card-bg: #1e1e1e; --focus-border: #ffeb3b; }
+        body { font-family: sans-serif; background-color: var(--bg-color); color: var(--text-color); padding: 30px; display: flex; flex-direction: column; align-items: center; }
+        main { max-width: 700px; background: var(--card-bg); padding: 30px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.5); }
+        h1 { color: var(--accent-color); }
+        .btn { display: inline-block; background: #333; color: #fff; padding: 10px 20px; text-decoration: none; border-radius: 5px; margin-top: 20px; border: 2px solid transparent; }
+        .btn:focus, .audio-btn:focus { border-color: var(--focus-border); outline: none; }
+        .audio-btn { background: var(--accent-color); color: #000; font-weight: bold; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+    <main>
+        <button class="audio-btn" onclick="leerContenido()" aria-label="Escuchar respuesta en voz alta">🔊 Escuchar Contenido</button>
+        <article id="contenido">
+            <h1>¿Cómo navegan por internet las personas no videntes?</h1>
+            <p>Las personas no videntes navegan por internet utilizando principalmente tecnologías asistivas como los <strong>lectores de pantalla</strong> y las <strong>líneas Braille encargadas de traducir el texto en relieve dinámico</strong>.</p>
+            <p>En lugar de utilizar un mouse, dependen casi por completo del <strong>teclado</strong> (utilizando la tecla Tabulador, las flechas de dirección y atajos rápidos) para saltar entre enlaces, encabezados y formularios. Por este motivo, el orden visual de una página web debe coincidir estrictamente con el orden del código fuente.</p>
+        </article>
+        <a href="index.html" class="btn" aria-label="Volver al menú principal de preguntas">⬅ Volver al Menú</a>
+    </main>
+    <script>
+        function leerContenido() {
+            const texto = document.getElementById('contenido').innerText;
+            const tts = new SpeechSynthesisUtterance(texto);
+            tts.lang = 'es-ES';
+            window.speechSynthesis.speak(tts);
+        }
+    </script>
+</body>
+</html>

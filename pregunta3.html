@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Qué son las etiquetas ARIA? - Accesibilidad</title>
+    <style>
+        :root { --bg-color: #121212; --text-color: #ffffff; --accent-color: #00e676; --card-bg: #1e1e1e; --focus-border: #ffeb3b; }
+        body { font-family: sans-serif; background-color: var(--bg-color); color: var(--text-color); padding: 30px; display: flex; flex-direction: column; align-items: center; }
+        main { max-width: 700px; background: var(--card-bg); padding: 30px; border-radius: 8px; }
+        h1 { color: var(--accent-color); }
+        .btn { display: inline-block; background: #333; color: #fff; padding: 10px 20px; text-decoration: none; border-radius: 5px; margin-top: 20px; border: 2px solid transparent; }
+        .btn:focus, .audio-btn:focus { border-color: var(--focus-border); outline: none; }
+        .audio-btn { background: var(--accent-color); color: #000; font-weight: bold; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+    <main>
+        <button class="audio-btn" onclick="leerContenido()">🔊 Escuchar Contenido</button>
+        <article id="contenido">
+            <h1>¿Qué son las etiquetas ARIA?</h1>
+            <p><strong>ARIA</strong> significa <em>Accessible Rich Internet Applications</em> (Aplicaciones de Internet Enriquecidas Accesibles). Es un conjunto de atributos especiales añadidos al código HTML que ayuda a los lectores de pantalla a entender elementos complejos de una web que el HTML nativo no puede explicar por sí solo.</p>
+            <p>Por ejemplo, atributos como <code>aria-label</code> permiten asignarle un texto descriptivo a un botón que solo contiene un icono gráfico, y <code>aria-live</code> le avisa al lector si una sección de la página se actualizó de manera dinámica sin necesidad de recargar todo el sitio.</p>
+        </article>
+        <a href="index.html" class="btn">⬅ Volver al Menú</a>
+    </main>
+    <script>
+        function leerContenido() {
+            const texto = document.getElementById('contenido').innerText;
+            const tts = new SpeechSynthesisUtterance(texto);
+            tts.lang = 'es-ES';
+            window.speechSynthesis.speak(tts);
+        }
+    </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Qué son las etiquetas ARIA? - Accesibilidad</title>
+    <style>
+        :root { --bg-color: #121212; --text-color: #ffffff; --accent-color: #00e676; --card-bg: #1e1e1e; --focus-border: #ffeb3b; }
+        body { font-family: sans-serif; background-color: var(--bg-color); color: var(--text-color); padding: 30px; display: flex; flex-direction: column; align-items: center; }
+        main { max-width: 700px; background: var(--card-bg); padding: 30px; border-radius: 8px; }
+        h1 { color: var(--accent-color); }
+        .btn { display: inline-block; background: #333; color: #fff; padding: 10px 20px; text-decoration: none; border-radius: 5px; margin-top: 20px; border: 2px solid transparent; }
+        .btn:focus, .audio-btn:focus { border-color: var(--focus-border); outline: none; }
+        .audio-btn { background: var(--accent-color); color: #000; font-weight: bold; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+    <main>
+        <button class="audio-btn" onclick="leerContenido()">🔊 Escuchar Contenido</button>
+        <article id="contenido">
+            <h1>¿Qué son las etiquetas ARIA?</h1>
+            <p><strong>ARIA</strong> significa <em>Accessible Rich Internet Applications</em> (Aplicaciones de Internet Enriquecidas Accesibles). Es un conjunto de atributos especiales añadidos al código HTML que ayuda a los lectores de pantalla a entender elementos complejos de una web que el HTML nativo no puede explicar por sí solo.</p>
+            <p>Por ejemplo, atributos como <code>aria-label</code> permiten asignarle un texto descriptivo a un botón que solo contiene un icono gráfico, y <code>aria-live</code> le avisa al lector si una sección de la página se actualizó de manera dinámica sin necesidad de recargar todo el sitio.</p>
+        </article>
+        <a href="index.html" class="btn">⬅ Volver al Menú</a>
+    </main>
+    <script>
+        function leerContenido() {
+            const texto = document.getElementById('contenido').innerText;
+            const tts = new SpeechSynthesisUtterance(texto);
+            tts.lang = 'es-ES';
+            window.speechSynthesis.speak(tts);
+        }
+    </script>
+</body>
+</html>
